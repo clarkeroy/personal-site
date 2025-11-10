@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Clarke McKinnon - Personal Website',
-  description: 'Welcome to Clarke McKinnon\'s personal website',
+  title: 'Clarke McKinnon',
+  description: 'In persuit of a better web.',
   icons: {
     icon: '/assets/favicon-clarke.png',
   },
