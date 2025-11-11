@@ -108,6 +108,7 @@ nav {
   width: auto;
   height: 80vh;
   max-height: 600px;
+  max-width: 80vw;
   object-fit: contain;
   opacity: 1;
 }
