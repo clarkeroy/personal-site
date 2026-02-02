@@ -5,9 +5,10 @@
 }
 
 :root {
-  --primary-color: #000;
+  --primary-color: #030200;
   --secondary-color: #FAFFC2;
   --text-color: #37372E;
+  --accent-color: #FE1204;
   --text-light: #8E8F80;
   --bg-color: #ffffff;
   --bg-light: #F8F9F4;
@@ -53,10 +54,43 @@ nav {
 .logo {
   font-size: 1.1rem;
   font-weight: 500;
+  letter-spacing: -0.03em;
   background: var(--primary-color);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  animation: logo-entrance 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes logo-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cal.com floating button entrance - fade in + slide up (same timing as logo) */
+.cal-button-entrance {
+  --cal-icon-gap: 24px; /* adjust if text still looks shifted */
+  overflow: hidden;
+}
+
+/* When Cal.com button is an iframe: shift it left to hide empty icon space */
+.cal-button-entrance iframe {
+  transform: translateX(calc(-1 * var(--cal-icon-gap)));
+  width: calc(100% + var(--cal-icon-gap)) !important;
+  max-width: none;
+}
+
+/* When button is in-page HTML: hide icon/spacer so text isn't shifted */
+.cal-button-entrance [class*="icon"],
+.cal-button-entrance [class*="Icon"],
+.cal-button-entrance svg:first-child {
+  display: none !important;
 }
 
 .nav-links {
@@ -113,24 +147,36 @@ nav {
   opacity: 1;
 }
 
-.year-92 {
-  position: fixed;
-  bottom: 0;
-  left: 12vw;
-  width: auto;
-  height: 69px;
-  z-index: 10;
-  padding: 20px;
-}
-
-.hero h1 {
+.hero h1,
+.hero .hero-headline {
   font-size: 3.9rem;
   margin-bottom: 1rem;
   color: var(--primary-color);
   line-height: 0.9;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
   position: relative;
   z-index: 1;
+}
+
+.hero-headline-word {
+  white-space: nowrap;
+}
+
+.hero-headline-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: hero-letter-in 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes hero-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.12em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .subtitle {
@@ -257,6 +303,15 @@ footer {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+  .hero h1,
+  .hero .hero-headline {
+    max-width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+  }
+
   .hero h1 {
     font-size: 2.5rem;
   }

@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Clarke McKinnon',
   description: 'In persuit of a better web.',
   icons: {
-    icon: '/assets/favicon-clarke.png',
+    icon: '/assets/Favicon-personal.png',
   },
 }
 
